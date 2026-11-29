@@ -71,3 +71,12 @@
 (rule "Via to via"
 	(constraint hole_to_hole (min 0.25mm))
 	(condition "A.Type == 'Via' && B.Type == 'Via'"))
+
+# --- Tooling holes --------------------------------------------------
+# TH2 (JLCPCB tooling hole) sits under the display module DS1 on purpose:
+# DS1 is soldered by hand after assembly, the hole is only needed while
+# JLCPCB assembles the board.
+(rule "Tooling hole under display"
+	(constraint courtyard_clearance)
+	(severity ignore)
+	(condition "A.Reference == 'TH2' && B.Reference == 'DS1'"))

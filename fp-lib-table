@@ -7,4 +7,5 @@
   (lib (name "TG2016SMN")(type "KiCad")(uri "${KIPRJMOD}/ext_parts/TG2016SMN.pretty")(options "")(descr "Epson TG2016SMN TCXO, 2.0 x 1.6 mm (LCSC C1987359 for 38.4 MHz)"))
   (lib (name "EVQ-Q2Y03W")(type "KiCad")(uri "${KIPRJMOD}/ext_parts/EVQ-Q2Y03W.pretty")(options "")(descr "Panasonic EVQ-Q2 tactile switch"))
   (lib (name "KH-SMA-KE-Z")(type "KiCad")(uri "${KIPRJMOD}/ext_parts/KH-SMA-KE-Z.pretty")(options "")(descr "Kinghelm KH-SMA-KE-Z vertical through-hole SMA jack (LCSC C504007)"))
+  (lib (name "ToolingHole")(type "KiCad")(uri "${KIPRJMOD}/ext_parts/ToolingHole.pretty")(options "")(descr "JLCPCB assembly tooling hole, 1.152 mm NPTH"))
 )

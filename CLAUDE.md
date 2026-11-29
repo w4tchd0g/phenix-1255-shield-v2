@@ -43,7 +43,8 @@ Working notes for phenix-1255-shield-v2: revision V2 of an SX1255 RF shield for 
 - **R20** (0 Ω between QOD and VOUT of U2) is fitted, so VBAT3 is discharged while the PA is off, as in V1. Remove it only if the bring-up measurement shows current from the SX1255 into VBAT3.
 - **RX SAW filter FL2 (TA1651A)**: passband 420–436 MHz; 439–440 MHz (TX) lies on its upper edge (about 3.5–6 dB in total according to the datasheet plot), so it gives practically no TX rejection in the RX path. Decided by the user on 2026-11-21: an external duplexer connected to J5/J6 provides the TX/RX isolation. Operating frequencies: RX about 431 MHz, TX about 439 MHz. A discrete 2–3 pole LC band-pass was considered and rejected (1.5–3 dB more loss, 15–25 dB instead of ≥ 45 dB at 380–395 MHz, no rejection at 439 MHz either).
 - **`~PA_EN`**: 100 kΩ pull-up to `+3v3` (FRDM domain), driven by an MCU GPIO. U2 is the TPS22917L with active-low enable.
-- **Headers J1–J4, J8, J9** come from the template. Footprint, library and field issues on them are out of scope.
+- **Headers J1–J4, J9** come from the template. Footprint, library and field issues on them are out of scope.
+- **Board size 99.8 × 55 mm** (x 98.72–198.52, y 77.50–132.50 mm), decided by the user on 2026-11-29 to stay within the 100 × 100 mm price class of JLCPCB (before: 118 × 55 mm from the template). The FRDM header J8 (FlexIO LCD, 2 × 14; only `+3v3` and GND were connected) was removed from schematic and PCB together with its label block (`FLEXIO-LCD`), and the edge labels `MCU-Link`, `Ethernet`, `HS-USB` and the Ethernet cutout on the left edge are gone. 99.8 rather than 100.0 mm, because the outline line width (0.05 mm) adds to the measured size. The outline is placed so that the silkscreen keeps about the same distance to both edges: S1 (body outline and reference, about 1.0 mm) on the left, the J9 label (about 1.0 mm) on the right. Do not grow the board beyond 100 mm.
 - **Missing MPNs / part numbers** (FL1, DS1, and the PCB-side `MPN` fields) are not part of reviews.
 - **JLCPCB part numbers** (`LCSC` field, reviewed 2026-11-16): Basic parts are used where an equivalent exists (resistors, 100 pF, 100 nF, 1 µF, BAV99). The 10 nF capacitors stay C0G (Extended, `C2215227`) because of the LDO bypass pin and the TCXO coupling. The LEDs are Everlight 19-21 (0603, Extended), chosen by the user: green `C2986048`, red `C2986050`, yellow `C2986008`. The SMA jacks J5/J6 are the Kinghelm KH-SMA-KE-Z (`C504007`, Extended, through hole, wave soldering at JLCPCB), chosen by the user on 2026-11-21. The RX SAW filter FL2 is the Tai-Saw TA1651A (`C5224551`, chosen by the user on 2026-11-21), also placed by JLCPCB. It replaced the Murata (RFMi) SF2446E the same day, which JLCPCB could not place (the SF2446E had replaced the V1 part TA0655A). The TCXO Y1 is the Epson TG2016SMN 38.4000M-MCGNNM3 (`C1987359`, Extended), chosen by the user on 2026-11-21 because the TG2520SMN (`C20341495`) was not available; same suffix, so the electrical data are the same. DS1 and the headers are not in the JLCPCB library and are *Do not populate* in the schematic and on the PCB (the 3D renderings still show them).
 - Reference designators were re-annotated on 2026-11-04. Identify parts by net and value when reading older notes.
@@ -53,10 +54,10 @@ Working notes for phenix-1255-shield-v2: revision V2 of an SX1255 RF shield for 
 - **ERC:** no errors.
   - Warnings come from unused template labels and wire stubs at the headers (`isolated_pin_label`, `unconnected_wire_endpoint`), from header pins with two names (`multiple_net_names`), and from the template header symbols without a library nickname (`footprint_link_issues`).
   - The `PWR_FLAG`s for `+3v3`, `+5v0`, `GND`, `5v-9v-IN` and `VDDA` sit in the root schematic next to the sheet symbol.
-  - 162 warnings in total. The former exclusion of the `pin_to_pin` warning U2 QOD ↔ VOUT was removed on 2026-11-21: since R20 sits between QOD and VOUT, the two pins are on different nets and the warning no longer occurs.
-- **DRC:** no errors, 0 unconnected pads. The 130 warnings are:
-  - 124 × `padstack` on the header THT pads (negative paste margin), harmless.
-  - 6 × `lib_footprint_issues`: the libraries `FRDM-MCXN947__Template__A.PcbLib` and `Wavenumber` of the template headers are not in `fp-lib-table`.
+  - 122 warnings in total (162 before J8 and its labels were removed on 2026-11-29). The former exclusion of the `pin_to_pin` warning U2 QOD ↔ VOUT was removed on 2026-11-21: since R20 sits between QOD and VOUT, the two pins are on different nets and the warning no longer occurs.
+- **DRC:** no errors, 0 unconnected pads. The 101 warnings are:
+  - 96 × `padstack` on the header THT pads (negative paste margin), harmless.
+  - 5 × `lib_footprint_issues`: the libraries `FRDM-MCXN947__Template__A.PcbLib` and `Wavenumber` of the template headers are not in `fp-lib-table`.
 - **Ignored checks** in the project: `missing_courtyard` (only the template headers and the logo have none), `pth_inside_courtyard`, `npth_inside_courtyard`, `track_not_centered_on_via`, `footprint_type_mismatch`, `footprint_filters_mismatch`. Enabling them on a copy shows nothing beyond the missing courtyards.
 - **Schematic parity:** no net or footprint mismatches. Remaining differences:
   - field mismatches (`MPN`, `Description`, `Sim.Pins`, `Height`, …);
@@ -87,15 +88,16 @@ Working notes for phenix-1255-shield-v2: revision V2 of an SX1255 RF shield for 
 - **Solid GND at RF parts:** the GND pads of IC1, FL*, D1/D4/D8 connect without thermal reliefs.
 - **SMA THT GND thermal:** the through-hole GND posts of J5/J6 use thermal reliefs on all layers (0.8 mm spokes, 0.3 mm gap) so they can be soldered.
 - **Stitching vias:** at least 0.25 mm between drill holes (JLCPCB minimum 0.2 mm).
+- **Tooling hole under display:** allows the courtyard overlap of TH2 and DS1 (severity `ignore`, only for this pair).
 
 ### Ground and stitching
 
-The GND fills on all four layers are tied together with 319 GND vias (0.6 / 0.3 mm):
+The GND fills on all four layers are tied together with 313 GND vias (0.6 / 0.3 mm):
 
 - **Via fences** along both RF lines (0.8 mm from the line, 0.765 mm pitch, radially paired in the bends), between J5 and J6, and around the J5/J6 ground pads.
   - FL2 sits as far from the bend of the RX line as C21 (part centre to the start of the bend 3.42 mm). On both sides of both parts the fence ends 2.20 mm from the part centre. Between FL2 and L5 the pairs are spaced 0.766 mm, above L1 0.715 mm; both fences end 1.41 mm (RX) and 1.20 mm (TX) above the centre of L5/L1.
 - **Pad vias:** each ground pad of the decoupling capacitors, the TCXO, the LDO, the load switch, the TVS diodes and the TX filter has its own via.
-- **Stitching grid:** 7.62 mm grid centred on the board centre (148.50 / 105.00 mm).
+- **Stitching grid:** 7.62 mm grid centred on the centre of the former 118 mm board (148.50 / 105.00 mm; the 99.8 mm board is centred on 148.62 / 105.00 mm). The outermost columns (x 95.16 and 201.84) were removed with the shortening; the columns at 102.78 and 194.22 are the outermost now, 4.1 and 4.3 mm from the edges.
   - Grid points that would hit pads, tracks, courtyards, header rows, silkscreen, the framed function blocks or the B.Cu logo are left out.
   - Six formally free points stay empty: 148.50 / 97.38 and 171.36 / 97.38 (too close to the C10 and FL1 labels), 178.98 / 120.24 and 194.22 / 120.24 (too close to the L5 and L1 labels since the SMA groups moved up), and 110.40 / 89.76 and 118.02 / 89.76 (too close to the DS1 outline and the SDA track).
   - One extra via at 186.60 / 94.51 mm ties the fill between the `HW_ID_1` and `HW_ID_2` tracks to GND.
@@ -111,7 +113,7 @@ The GND fills on all four layers are tied together with 319 GND vias (0.6 / 0.3 
   - They run parallel to the part, centred on its axis, 0.4 mm from pads and part silkscreen, preferably in line with the part.
   - Rows of equal parts are labelled on the same side. Labels may lie on tented vias.
   - Distances refer to the visible text outline, stroke included.
-  - J1–J4 and J9 labels sit vertically centred beside their header, J8 below it.
+  - J1–J4 and J9 labels sit vertically centred beside their header. The J9 label is rotated 90° (right of the header, 0.4 mm from its outline, about 1.0 mm from the board edge), because the horizontal label would stick out over the edge of the shortened board, and the gap left of J9 holds the J1 label.
 - **Exceptions:**
   - C2 and C3: 0.3 mm from their pads, because the row above (D2, R1) leaves no more room. Both labels are at the same height.
   - R1: at the same height as D2 (LED and series resistor of the PWR LED), therefore 0.6 mm from its own silkscreen.
@@ -119,13 +121,13 @@ The GND fills on all four layers are tied together with 319 GND vias (0.6 / 0.3 
   - D4: left of the part and below its axis, because the courtyard and pads of IC1 are above it.
   - S1–S3: vertical (90°) on the left side of the switch, between pads 3 and 4, footprint-relative at x = 4.3, about 0.35 mm from the body outline.
   - S1–S3 pin-1 dot: below pad 1, centred between the end of the body outline and the end of the pad (footprint-relative −4.125 / −3.0), 0.26 mm from the pad. The same position is in the library footprint `EVQQ2`. The earlier position sat almost on pad 4 of the neighbouring switch.
-  - DS1: outside the display outline at its top left, in line with the pin row (footprint-relative −15.81 / 0), 0.41 mm left of the outline, like the J2 label above it. Anything inside the outline is covered by the fitted module.
+  - DS1: outside the display outline at its top right, in line with the pin row (footprint-relative 15.81 / 0), 0.41 mm right of the outline. Anything inside the outline is covered by the fitted module. Moved from the top left on 2026-11-29, so the left board edge could move in.
   - J5/J6: above the jack, 1.545 mm from the flange outline (the same distance as `RX`/`TX` beside the jacks), and 2.6 mm left of its axis, because L1/D1 and L5/D8 sit on the RF line above the jack centre.
   - R4 and R14: the "R" is flush with the neighbouring label (R5 beside R4, R13 below R14). Because the "4" is wider, both labels are 0.35 mm from their pads.
-- **Hidden references:** JP1–JP3 (their labels are `0`–`2`), the logos `G***` and the fiducials FID1–FID3.
-- **Fiducials:** FID1–FID3 (KiCad `Fiducial:Fiducial_1mm_Mask2mm`: 1 mm copper, 2 mm mask opening, 0.6 mm copper clearance), `board_only`, not in BOM or position file. Three corners top right (FID2), bottom right (FID1) and bottom left (FID3), each 3.0 mm from both edges (mask opening 2.0 mm from the edge); top left stays free (the `MCU-Link` label is in the way), so a rotated board is detected. 3.0 mm keeps them outside the corner points of the stitching grid (4.6–5.7 mm from the edges): ≥ 2.8 mm to copper, ≥ 2.0 mm to silkscreen.
+- **Hidden references:** JP1–JP3 (their labels are `0`–`2`), the logos `G***`, the fiducials FID1–FID3 and the tooling holes TH1/TH2.
+- **Fiducials:** FID1–FID3 (KiCad `Fiducial:Fiducial_1mm_Mask2mm`: 1 mm copper, 2 mm mask opening, 0.6 mm copper clearance), `board_only`, not in BOM or position file. Positions since the shortening (2026-11-29): FID2 top left and FID3 bottom left, both on the bisector of the corner arc (101.04 / 79.82 and 101.04 / 130.18, 2.32 mm from the left edge and from the top or bottom edge). For FID2 this is the point with the same distance to the board edge and to the J2 silkscreen outline (2.32 mm from the centre, 1.32 mm from the mask opening); FID3 mirrors it at the bottom corner (changed on 2026-11-29), FID1 on the right edge, centred between top and bottom edge (196.20 / 105.00), 2.32 mm from the edge like FID2/FID3 (1.18 mm copper to the stitching via at 194.22 / 105.00). The right corners are taken by J9 (top) and the J5 via ring (bottom). The asymmetric triangle lets the machine detect a rotated board.
+- **Tooling holes:** TH1/TH2 (own footprint `ToolingHole:ToolingHole_JLCPCB_NPTH_1.152mm` in `ext_parts/ToolingHole.pretty`: 1.152 mm NPTH, 0.148 mm mask expansion, 0.5 mm pad clearance so all copper layers keep a ring free), `board_only`, not in BOM or position file, added on 2026-11-29 so that JLCPCB does not place its own. Positions chosen by the user, diagonally across the board: TH1 at 160.95 / 127.85 (centred between the J4 and J6 footprints, on the J4 axis; 2.5 mm copper to the stitching via at 163.74 / 127.86), TH2 at 106.59 / 93.57 (centre of a stitching grid cell under the display, top left; covered by the hand-fitted module, 3.9 mm to the DS1 pads). TH2 lies inside the DS1 courtyard; the rule *Tooling hole under display* in the `.kicad_dru` suppresses this one overlap. JLCPCB tooling holes are a mechanical reference; they do not replace the fiducials (optical reference, needed for the 0.5 mm pitch of IC1). JLCPCB asks for ≥ 3.35 mm from fiducial (including keep-out) to the board edge; ours are 2.32 mm (centre), unresolved, presumably uncritical with edge rails.
 - **Display pin labels** (`GND`, `VDD`, `SCL`, `SDA`) run vertically below the pins. The display outline is interrupted there, in the library footprint as well.
-- **Edge labels:** `MCU-Link`, `Ethernet` and `HS-USB` on the left edge mark the FRDM connectors below. They are 1.5 mm from the board edge or cutout and centred in their section.
 - **Button and LED labels:** button labels (`<--`, `OK`, `-->`) and LED labels (`OK`, `INFO`, `ERR`) are centred above their parts at the same height. The LEDs and their resistors sit on a 6.35 mm grid.
 - **Function blocks:** `LDO`, `PA Enable` and `HW ID` are framed. `PA Enable` and `HW ID` share the top edge, and their labels sit at the same distance above it. The `+3v3` vias of the HW ID jumpers sit exactly halfway between the jumpers.
 - **SMA labels:** `RX` and `TX`, vertical, centred on the jack axis, 1.545 mm from the jack outline (RX left of J6, TX right of J5).
@@ -220,6 +222,7 @@ Parts that are not in the KiCad standard libraries or the template live in `ext_
 | EVQ-Q2Y03W | own; land pattern checked against the Panasonic catalog ANCTB12E (pads 3.2 × 1.0 mm, 3.6 mm gap, 4.0 mm row pitch; pads in one row connected internally) | `scripts/make_3d_models.py` |
 | SMA_Kinghelm_KH-SMA-KE-Z_Vertical | own; from the Kinghelm drawing (2019-06-06), drills enlarged for the JLCPCB tolerance, antipads on In1/In2 | `scripts/make_3d_models.py` |
 | TA1651A | own symbol (pins after the datasheet: 2 (B) = IN, 5 (E) = OUT, 1/3/4/6 (A, C, D, F) = GND, names `IN`/`OUT`/`GND`); footprint per datasheet Rev. 1 section E (pad 1 wide, top left; the same land pattern as the former SF2446E, so the layout did not change) | `scripts/make_3d_models.py` (ceramic height and lid assumed, 1.35 mm overall, 1.4 mm max.) |
+| ToolingHole_JLCPCB_NPTH_1.152mm | own footprint per the JLCPCB help article *How to add tooling holes for PCB assembly order* (no symbol, `board_only`) | – |
 | Logo (`G***`) | Phenix-1255 project logo (own, also used in Phenix-1255-HW and phenix-1255-sw) | – |
 | TG2016SMN | own footprint per datasheet TG2016/2520SMN_EN ver. 1.3 section 8 (pads 0.6 × 0.75 mm, pitch 1.65 × 1.13 mm), drawn with the long side vertical like the KiCad TG2520SMN footprint (pin 1 top left), with the same keepout between the pads; symbol `Oscillator:TG2520SMN-xx.xxxxxxMhz-xxxxNM` from the KiCad library (same pinout) | `scripts/make_3d_models.py` (lid height assumed) |
 | Display_128x64_096_I2C | footprint by TG9541 (github.com/TG9541/kicad-footprints, CC0), own symbol | own (`Display_128x64_096_I2C.stp`, also contributed to Phenix-1255-HW) |

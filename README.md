@@ -18,7 +18,7 @@ This board is the hardware part of [phenix-1255-sw](https://github.com/w4tchd0g/
 
 ## Changes from V1
 
-V2 continues [phenix-1255-shield](https://github.com/w4tchd0g/phenix-1255-shield) (V1). The circuit concept, the MCU pin assignment and the board outline are unchanged, so V1 firmware runs on V2 without changes (V2 also reports [hardware ID 0](#assembly-notes)). The changes (2026-11) are:
+V2 continues [phenix-1255-shield](https://github.com/w4tchd0g/phenix-1255-shield) (V1). The circuit concept and the MCU pin assignment are unchanged, so V1 firmware runs on V2 without changes (V2 also reports [hardware ID 0](#assembly-notes)). The changes (2026-11) are:
 
 **RF front end**
 
@@ -34,10 +34,12 @@ V2 continues [phenix-1255-shield](https://github.com/w4tchd0g/phenix-1255-shield
 **PCB and assembly**
 
 - **SX1255 exposed pad:** 9 thermal vias arranged as a cross instead of a 3 × 3 grid, so that the paste can be 4 regular squares (57 % of the land) instead of 8 irregular openings.
+- **Board size:** 99.8 × 55 mm instead of 118 × 55 mm, so that the board falls into the 100 × 100 mm price class of JLCPCB. The unused FRDM header J8 (FlexIO LCD; only `+3v3` and GND were connected) is gone and the right edge moved in by 9.0 mm. On the left, the edge labels `MCU-Link`, `Ethernet` and `HS-USB` and the cutout for the Ethernet jack are gone and the edge moved in by 9.2 mm. The reference DS1 moved to the right of the display. The circuit and the placement of all other parts are unchanged.
 - **Fiducials:** three fiducials (FID1–FID3) for machine assembly.
+- **Tooling holes:** two JLCPCB tooling holes (TH1, TH2, 1.152 mm NPTH) for assembly, so that JLCPCB does not have to add its own at positions of its choice.
 - **TCXO:** Epson TG2016SMN (2.0 × 1.6 mm, LCSC C1987359) instead of the TG2520SMN (2.5 × 2.0 mm), which LCSC could not deliver. Same series and suffix (`38.4000M-MCGNNM3`: 38.4 MHz, 2.66–3.465 V, ±0.5 ppm from −40 to +85 °C, clipped sine) and the same pinout; only the land pattern is smaller (own footprint per the Epson datasheet). It sits at the position of the former TCXO, between the decoupling capacitors C5/C7 above and the coupling capacitor C10 below, with its own GND via like the capacitors.
 - **Assembly:** JLCPCB now places FL2 and J5/J6 as well. Only the display and the FRDM headers are soldered by hand.
-- **Ground stitching:** via fences adapted to the new positions, 319 GND vias.
+- **Ground stitching:** via fences adapted to the new positions, 313 GND vias.
 - **Silkscreen:** `RX`/`TX` without the frequency, aligned reference designators, revision V2 in the title blocks.
 
 **Documentation and scripts**
@@ -56,6 +58,7 @@ The basic hardware concept comes from [labdvm/Phenix-1255-HW](https://github.com
 - **RF connectors:** SMA instead of U.FL: vertical through-hole jacks (Kinghelm KH-SMA-KE-Z) at J5/J6. The four GND posts are soldered through all four GND layers, so the jacks take the tightening torque.
 - **RX SAW filter:** Tai-Saw TA1651A (428 MHz, passband 420–436 MHz) instead of the Tai-Saw TA0655A (430 MHz, 4 MHz passband), so that JLCPCB can place it.
 - **Port protection:** each SMA port has a 100 nH DC shunt and a low-capacitance TVS diode (before: 1 MΩ to GND). A BAV99 limiter protects the RX input of the SX1255.
+- **Board outline:** 99.8 × 55 mm instead of 118 × 55 mm: the FRDM header J8 (FlexIO LCD) is gone, and so are the cutout and the edge labels on the left side. Three fiducials and two JLCPCB tooling holes for machine assembly.
 - **PCB:** 4 layers instead of 2, with 50 Ω coplanar waveguides on a solid GND plane, via fences along the RF lines and a GND stitching grid, see [PCB](#pcb). No mounting holes.
 - **Reference clock:** Epson TG2016SMN (2.0 × 1.6 mm) footprint only, TCXO AC-coupled to XTB through 10 nF (before: direct connection with 10 kΩ / 10 pF to GND).
 
@@ -83,11 +86,11 @@ See [MCU pin assignment](#mcu-pin-assignment) for the pins. The TX driver amplif
 | Base board | [NXP FRDM-MCXN947](https://www.nxp.com/design/design-center/development-boards-and-designs/FRDM-MCXN947) |
 | Revision | V2 (2026-11-21), successor of [phenix-1255-shield](https://github.com/w4tchd0g/phenix-1255-shield) (V1) |
 | EDA tool | KiCad 10 |
-| Board size | 118 × 55 mm, R2 corners, 17 × 5 mm cutout (R1 corners) on the left edge for the Ethernet jack of the FRDM board |
+| Board size | 99.8 × 55 mm, R2 corners (within the 100 × 100 mm price class of JLCPCB) |
 | Stackup | 4 layers, 1.6 mm, JLCPCB JLC04161H-7628 |
 | Assembly | all parts on the top side; JLCPCB places everything except the display and the FRDM headers (SMA jacks through hole, wave soldering) |
 | Based on | [Phenix-1255-HW](https://github.com/labdvm/Phenix-1255-HW) by Z32IT (CERN-OHL-P-2.0), see [Changes from Phenix-1255-HW](#changes-from-phenix-1255-hw) |
-| Shield template | FRDM-MCXN947 shield template from [wavenumber-eng/frdm-templates](https://github.com/wavenumber-eng/frdm-templates) (CC0): board outline, header placement and root schematic |
+| Shield template | FRDM-MCXN947 shield template from [wavenumber-eng/frdm-templates](https://github.com/wavenumber-eng/frdm-templates) (CC0): board outline (shortened), header placement and root schematic |
 
 ## Components
 
@@ -119,7 +122,7 @@ Passives are 0603 (resistors UNI-ROYAL `0603WAF…`, capacitors Samsung/Murata/Y
 | `+5v0` | FRDM header J3.10 | LDO input |
 | `+3.3V_LDO` | LDO on the shield (enable tied to `+5v0`) | SX1255 VBAT1/VBAT2, TCXO, load switch input, PWR LED |
 | `VBAT3` | load switch, controlled by `~PA_EN` | SX1255 VBAT3 (PA supply), PA LED |
-| `+3v3` | FRDM header (J3.4, J3.8, J9.21, J8.1) | display, buttons, HW-ID jumpers, `~PA_EN` pull-up |
+| `+3v3` | FRDM header (J3.4, J3.8, J9.21) | display, buttons, HW-ID jumpers, `~PA_EN` pull-up |
 
 The RF part runs from its own low-noise LDO. Only the MCU-side parts use the FRDM 3.3 V rail.
 
@@ -251,7 +254,7 @@ JLCPCB JLC04161H-7628, 1.6 mm, 4 layers:
 | In2.Cu | power plane (`+3v3`, `+3.3V_LDO` and `+5v0` areas), GND below the RF section | 0.21 mm prepreg 7628, εr 4.4 |
 | B.Cu | signals (SPI, DIO, SDA), GND fill | – |
 
-The RF section has no vias in the signal path and no tracks on the inner layers or B.Cu. The GND layers are tied together with via fences along the RF lines and a stitching grid; the SX1255 exposed pad has 9 thermal vias arranged as a cross, with 4 square paste openings (57 % of the land) between them. Three fiducials sit in the corners. Design minimums: 0.15 mm track and clearance, 0.3 mm drill, 0.5 mm via diameter (vias used: 0.6 / 0.3 mm and 0.8 / 0.4 mm).
+The RF section has no vias in the signal path and no tracks on the inner layers or B.Cu. The GND layers are tied together with via fences along the RF lines and a stitching grid; the SX1255 exposed pad has 9 thermal vias arranged as a cross, with 4 square paste openings (57 % of the land) between them. Three fiducials sit at the board edges, two tooling holes (1.152 mm NPTH) diagonally across the board. Design minimums: 0.15 mm track and clearance, 0.3 mm drill, 0.5 mm via diameter (vias used: 0.6 / 0.3 mm and 0.8 / 0.4 mm).
 
 ## Fabrication
 
@@ -263,7 +266,7 @@ Production files are in `production/`:
 
 Order settings:
 
-- **JLCPCB:** 4 layers, 1.6 mm, stackup **JLC04161H-7628** (the RF lines are calculated for it), 1 oz outer copper.
+- **JLCPCB:** 4 layers, 1.6 mm, stackup **JLC04161H-7628** (the RF lines are calculated for it), 1 oz outer copper. For assembly choose *Tooling holes: Added by Customer*. If edge rails are added, put them on the top and bottom edges (the long sides): the panel is then 99.8 × 65 mm and stays within the 100 × 100 mm price class; rails on the left and right make it 109.8 mm long.
 - **PCBWay:** 4 layers, 1.6 mm, 1 oz outer copper. The standard stackup is not guaranteed to match, so specify the [stackup](#stackup) in the order remark: layer order F.Cu (`.gtl`), In1.Cu (`.g1`), In2.Cu (`.g2`), B.Cu (`.gbl`); 0.21 mm prepreg 7628 between F.Cu and In1.Cu. The 50 Ω CPWG on F.Cu (0.30 mm track, 0.30 mm gap to the coplanar GND, reference In1.Cu) depends on that prepreg thickness.
 
 Regenerate the files after every layout change:
@@ -277,9 +280,10 @@ Regenerate the files after every layout change:
 ### Assembly notes
 
 - All parts are on the top side. The SMA jacks J5/J6 are through hole (JLCPCB: wave soldering). Their posts stick out about 2.4 mm below the shield; check that nothing on the FRDM board underneath touches them.
-- The display DS1 and the FRDM headers J1–J4, J8 and J9 are marked *Do not populate* in the schematic and on the PCB. `./scripts/assembly.sh` leaves them out of the BOM and the position file. Solder these parts by hand.
+- The display DS1 and the FRDM headers J1–J4 and J9 are marked *Do not populate* in the schematic and on the PCB. `./scripts/assembly.sh` leaves them out of the BOM and the position file. Solder these parts by hand.
 - JLCPCB assembly: upload `production/phenix-1255-shield-v2-bom.csv` and `production/phenix-1255-shield-v2-cpl.csv`. The position file contains rotation offsets for the SOT-23 packages (D4, U1, U2) and the SX1255 (IC1). **Check the orientation of D4, U1, U2, IC1, Y1 and FL2 (pin 1 = wide pad) in the JLCPCB placement preview** before ordering.
-- Three fiducials (FID1–FID3, 1 mm copper in a 2 mm mask opening) sit in the top-right, bottom-right and bottom-left corners for machine assembly.
+- Three fiducials (FID1–FID3, 1 mm copper in a 2 mm mask opening) sit in the top-left and bottom-left corners and in the middle of the right edge for machine assembly.
+- Two tooling holes for JLCPCB (TH1, TH2: 1.152 mm non-plated, 0.148 mm solder mask expansion, 0.5 mm copper clearance on all layers) sit diagonally across the board: TH1 between J4 and J6 (RX), TH2 under the display at its top left. TH2 is covered once the display is fitted.
 - This board is **hardware ID 0**: leave the jumpers JP1–JP3 open. Do not bridge them, otherwise the firmware detects a different hardware version.
 - If the RX match is to be measured (see [RF matching networks](#rf-matching-networks)), order the first board without FL2 (set it to *Do not populate*).
 
