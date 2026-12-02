@@ -34,6 +34,7 @@ V2 continues [phenix-1255-shield](https://github.com/w4tchd0g/phenix-1255-shield
 **PCB and assembly**
 
 - **SX1255 exposed pad:** 9 thermal vias arranged as a cross instead of a 3 × 3 grid, so that the paste can be 4 regular squares (57 % of the land) instead of 8 irregular openings.
+- **SX1255 pin paste:** the stencil openings on the 32 pins are 0.24 × 0.80 mm instead of the full 0.30 × 0.80 mm land (80 %, reduced in width only), so the web between neighbouring openings grows from 0.20 to 0.26 mm and bridging between the 0.5 mm pitch pins becomes less likely.
 - **Board size:** 99.8 × 55 mm instead of 118 × 55 mm, so that the board falls into the 100 × 100 mm price class of JLCPCB. The unused FRDM header J8 (FlexIO LCD; only `+3v3` and GND were connected) is gone and the right edge moved in by 9.0 mm. On the left, the edge labels `MCU-Link`, `Ethernet` and `HS-USB` and the cutout for the Ethernet jack are gone and the edge moved in by 9.2 mm. The reference DS1 moved to the right of the display. The circuit and the placement of all other parts are unchanged.
 - **Fiducials:** three fiducials (FID1–FID3) for machine assembly.
 - **Tooling holes:** two JLCPCB tooling holes (TH1, TH2, 1.152 mm NPTH) for assembly, so that JLCPCB does not have to add its own at positions of its choice.
@@ -254,7 +255,7 @@ JLCPCB JLC04161H-7628, 1.6 mm, 4 layers:
 | In2.Cu | power plane (`+3v3`, `+3.3V_LDO` and `+5v0` areas), GND below the RF section | 0.21 mm prepreg 7628, εr 4.4 |
 | B.Cu | signals (SPI, DIO, SDA), GND fill | – |
 
-The RF section has no vias in the signal path and no tracks on the inner layers or B.Cu. The GND layers are tied together with via fences along the RF lines and a stitching grid; the SX1255 exposed pad has 9 thermal vias arranged as a cross, with 4 square paste openings (57 % of the land) between them. Three fiducials sit at the board edges, two tooling holes (1.152 mm NPTH) diagonally across the board. Design minimums: 0.15 mm track and clearance, 0.3 mm drill, 0.5 mm via diameter (vias used: 0.6 / 0.3 mm and 0.8 / 0.4 mm).
+The RF section has no vias in the signal path and no tracks on the inner layers or B.Cu. The GND layers are tied together with via fences along the RF lines and a stitching grid; the SX1255 exposed pad has 9 thermal vias arranged as a cross, with 4 square paste openings (57 % of the land) between them. The paste on the 32 pins is reduced to 80 % of the land (0.24 × 0.80 mm). Three fiducials sit at the board edges, two tooling holes (1.152 mm NPTH) diagonally across the board. Design minimums: 0.15 mm track and clearance, 0.3 mm drill, 0.5 mm via diameter (vias used: 0.6 / 0.3 mm and 0.8 / 0.4 mm).
 
 ## Fabrication
 
